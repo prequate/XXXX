@@ -33,6 +33,24 @@ function sfx(n){if(!sndOn)return;try{SFX[n]();}catch(e){}}
  addEventListener('keydown',function(e){if(!f.hidden&&e.key==='Escape')close();else if(f.hidden&&(e.key==='f'||e.key==='F')&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))open();});
  v.addEventListener('ended',close);})();
 
+/* ---------- in-page film: plays when scrolled into view, chapters jump to each part ---------- */
+(function(){var v=$('#filmv');if(!v)return;var chs=$$('.chap'),snd=$('#fsnd'),T=chs.map(function(c){return +c.dataset.t;}),user=false,auto=false,ended=false;
+ function start(withSound){v.muted=!withSound;var p=v.play();if(p&&p.catch)return p.catch(function(){});return Promise.resolve();}
+ function autoplay(){if(user||ended||!v.paused)return;auto=true;v.muted=false;var p=v.play();
+  if(p&&p.catch)p.catch(function(){v.muted=true;v.play().then(function(){if(snd)snd.hidden=false;}).catch(function(){});});}
+ if(snd)snd.onclick=function(){v.muted=false;snd.hidden=true;if(v.paused)start(true);};
+ v.addEventListener('volumechange',function(){if(!v.muted&&snd)snd.hidden=true;});
+ v.addEventListener('pause',function(){if(!auto&&!v.ended)user=true;auto=false;});
+ v.addEventListener('play',function(){user=false;ended=false;});
+ v.addEventListener('ended',function(){ended=true;});
+ if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){
+   if(e.intersectionRatio>=.55)autoplay();else if(e.intersectionRatio<.2&&!v.paused){auto=true;v.pause();}});},{threshold:[0,.2,.55,.8]}).observe(v);
+  new IntersectionObserver(function(es){if(es[0].isIntersecting)v.preload='auto';},{rootMargin:'800px 0px'}).observe(v);}
+ chs.forEach(function(c,i){c.onclick=function(){v.currentTime=T[i]+.01;ended=false;user=false;start(true);if(snd)snd.hidden=true;};});
+ function mark(){var t=v.currentTime,k=0;for(var i=0;i<T.length;i++)if(t>=T[i])k=i;var end=k+1<T.length?T[k+1]:(v.duration||62.6);
+  chs.forEach(function(c,i){c.classList.toggle('on',i===k&&(t>0||!v.paused));c.style.setProperty('--cp',i<k?1:i===k?clamp((t-T[k])/(end-T[k]),0,1).toFixed(3):0);});}
+ v.addEventListener('timeupdate',mark);v.addEventListener('seeked',mark);})();
+
 /* ---------- author trio: Tanmay rises first, then Himani and Bhavika, scrubbed to the scroll ---------- */
 (function(){var t=$('.trio');if(!t)return;var ps=$$('.pf',t),lag=[.22,0,.36];if(reduce){ps.forEach(function(p){p.style.setProperty('--p',1);});return;}
  var raf=0;function upd(){raf=0;var r=t.getBoundingClientRect(),vh=innerHeight,b=clamp((vh-r.top)/(vh*.6),0,2);
