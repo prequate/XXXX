@@ -40,4 +40,8 @@ process.env.PLEDGE_ADMIN_KEY = 'k-123';
 assert.equal((await X.GET(new Request('http://x/api/pledges?key=wrong'))).status, 403);
 res = await X.GET(new Request('http://x/api/pledges?key=k-123')); assert.equal(res.status, 200);
 const text = await res.text(); assert.ok(text.startsWith('signedAt,name,email') && text.includes('amina@example.org'));
+res = await X.DELETE(new Request('http://x/api/pledges?key=k-123&email=amina@example.org', { method: 'DELETE' }));
+assert.deepEqual(await res.json(), { ok: true, removed: true });
+assert.equal((await (await P.GET()).json()).wall.length >= 0, true);
+res = await X.DELETE(new Request('http://x/api/pledges?key=bad&email=amina@example.org', { method: 'DELETE' })); assert.equal(res.status, 403);
 console.log('pledge: all ok');

@@ -42,6 +42,7 @@ export function memoryPledges() {
     async count() { return rows.size; },
     async wall(limit) { return [...wall.values()].sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, limit).map(({ n, o }) => ({ name: n, org: o })); },
     async all() { return [...rows.values()]; },
+    async remove(email) { const k = emailKey(email), had = rows.delete(k); wall.delete(k); return had; },
   };
 }
 
@@ -94,6 +95,16 @@ export function blobPledges(token) {
         out.push(...part.filter(Boolean));
       }
       return out.sort((a, b) => (a.signedAt < b.signedAt ? -1 : 1));
+    },
+    async remove(email) {
+      const { head, list, del } = await sdk;
+      const k = emailKey(email), path = `${PRE}${k}.json`;
+      let had = true;
+      try { await head(path, opt); } catch { had = false; }
+      const urls = (await list({ ...opt, prefix: `${WALL}${k}_` })).blobs.map((b) => b.url);
+      if (had) urls.push(path);
+      if (urls.length) await del(urls, opt);
+      return had;
     },
   };
 }
