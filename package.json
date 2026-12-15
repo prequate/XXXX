@@ -1,0 +1,8 @@
+{
+  "name": "last-click",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node test/parity.mjs && node test/ssrf.mjs && node test/votes.mjs && node test/pledge.mjs" },
+  "dependencies": { "@vercel/blob": "^2.9.0" },
+  "engines": { "node": "24.x" }
+}
