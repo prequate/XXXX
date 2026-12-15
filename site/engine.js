@@ -17,12 +17,21 @@ window.ED={$:$,$$:$$,clamp:clamp,ease:ease,eio:eio,lerp:lerp,el:el,fmt:fmt,count
 var STORY=window.STORY||{},SC=STORY.scenes||{};
 
 /* ---------- sound: synthesised, no audio files ---------- */
-var AC=null,master=null,sndOn=false;
+var AC=null,master=null,sndOn=true;
 function actx(){if(AC)return AC;var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();master=AC.createGain();master.gain.value=.3;master.connect(AC.destination);return AC;}
 function tone(f,f2,d,g,type,t0){var c=actx();if(!c)return;var o=c.createOscillator(),v=c.createGain(),now=c.currentTime+(t0||0);o.type=type||'sine';o.frequency.setValueAtTime(f,now);if(f2)o.frequency.exponentialRampToValueAtTime(f2,now+d);v.gain.setValueAtTime(.0001,now);v.gain.linearRampToValueAtTime(g,now+.006);v.gain.exponentialRampToValueAtTime(.0001,now+d);o.connect(v);v.connect(master);o.start(now);o.stop(now+d+.05);}
 var SFX={tick:function(){tone(1100,900,.04,.08,'triangle');},step:function(){tone(320,600,.14,.14);},chime:function(){tone(660,null,.5,.16);tone(990,null,.6,.1,'sine',.09);}};
 function sfx(n){if(!sndOn)return;try{SFX[n]();}catch(e){}}
-if($('#snd'))$('#snd').onclick=function(){sndOn=!sndOn;this.textContent=sndOn?'Sound on':'Sound off';if(sndOn){actx();if(AC.state==='suspended')AC.resume();sfx('chime');}};
+/* sound is always on; browsers only let audio start after the first tap or key press */
+(function(){function wake(){var c=actx();if(c&&c.state==='suspended')c.resume();removeEventListener('pointerdown',wake,true);removeEventListener('keydown',wake,true);}addEventListener('pointerdown',wake,true);addEventListener('keydown',wake,true);})();
+
+/* ---------- the film: Watch film in the top bar opens it full screen, with sound ---------- */
+(function(){var f=$('#fov'),v=$('#fovv'),b=$('#watch'),inpage=$('#filmv');if(!f||!v||!b)return;
+ function open(){if(inpage&&!inpage.paused)inpage.pause();f.hidden=false;document.documentElement.classList.add('fov-open');v.muted=false;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});$('#fovx').focus();}
+ function close(){v.pause();f.hidden=true;document.documentElement.classList.remove('fov-open');b.focus();}
+ b.onclick=open;$('#fovx').onclick=close;f.addEventListener('click',function(e){if(e.target===f)close();});
+ addEventListener('keydown',function(e){if(!f.hidden&&e.key==='Escape')close();else if(f.hidden&&(e.key==='f'||e.key==='F')&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))open();});
+ v.addEventListener('ended',close);})();
 
 /* ---------- QR: always points at the page itself ---------- */
 var base=location.origin+location.pathname;

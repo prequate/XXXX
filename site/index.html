@@ -32,7 +32,7 @@
 <nav id="jr" aria-label="Where we are in the story"></nav>
 <header id="bar">
   <span class="t glass">After the Last Human Click</span>
-  <span class="tools glass"><button id="snd">Sound off</button><button id="clock">12:00</button><button id="qrb" title="QR code (Q)">QR</button></span>
+  <span class="tools glass"><button id="watch" title="Watch the film (F)">Watch film <span aria-hidden="true">&#9654;</span></button><button id="qrb" title="QR code (Q)">QR</button></span>
 </header>
 
 <!-- HERO: typographic. An ink panel of robots.txt lines opens out as you scroll -->
@@ -46,8 +46,8 @@
    <div class="hrow">
     <div><p class="hsub">Who pays, and who decides, when machines do the <em>reading</em>.</p>
      <p class="auth">Tanmay Arora, Himani Todi, Bhavika Pattani</p>
-     <p class="hpres">Presenting at the <b>UN IG Lab Stress Test</b> in Nairobi, Kenya</p>
-     <a class="hsign" href="#pledge">Sign the Compact <span aria-hidden="true">&rarr;</span></a></div>
+     <div class="hcta"><p class="hpres">Presenting at the <b>UN IG Lab Stress Test</b> in Nairobi, Kenya</p>
+     <a class="hsign" href="#pledge">Sign the Compact <span aria-hidden="true">&rarr;</span></a></div></div>
     <a class="qrbox" href="#close" id="qrmini"></a>
    </div>
    <div class="marq"><div id="mq1"></div></div>
@@ -354,6 +354,7 @@
  <p>Every figure is taken from the paper or from the experiment folders named under each scene. Main inputs: Common Crawl robots.txt archives CC-MAIN-2026-43 and CC-MAIN-2026-47; SEOmator (2026); Search Engine Land (2026); Amazon Web Services (2026) prices; Internet Society (2026) Pulse; Zhang et al. (2025); Wikimedia Foundation (2025); Johnson &amp; Goldstein (2003); MANRS (2026). Experiments: runs/1 to runs/7, checked by an independent red team. Hero photograph: the ghats of Varanasi on the Ganga at dawn (Unsplash or Pexels contributor, free licence, as used in The English Default). Author photographs supplied by the authors. All other art is drawn in code. Page format after The English Default (BHU 2026). QR code generator by Kazuhiko Arase (MIT licence). Fonts: Source Serif 4, IBM Plex Sans and Plex Mono (SIL Open Font Licence).</p>
  <p><b>Declaration of interests.</b> Tanmay Arora is a strategy consultant and investment banker at Prequate Advisory, and the Vice-President of KRESERA Technologies, which advises organisations on AI adoption, so the Compact could create demand for its advice; KRESERA receives no funding from any AI developer, CDN, platform, host, exchange point or telecommunications operator named here. Bhavika Pattani contributes in a personal capacity; the views are not those of Barclays. Himani Todi declares no interests. No third party funded this work.</p></footer>
 
+<div id="fov" role="dialog" aria-modal="true" aria-label="The film" hidden><div class="fbox"><video id="fovv" controls playsinline preload="none" poster="img/film-poster.jpg"><source src="media/after-the-last-human-click-film.mp4" type="video/mp4"></video><div class="fbar"><span>After the Last Human Click · the film · 62 seconds</span><button class="pill" id="fovx">Close</button></div></div></div>
 <div id="ov" role="dialog" aria-label="QR code"><div id="ovq"></div><div class="u" id="ovu"></div><button class="pill" id="ovx" style="background:var(--ink);color:var(--y)">Close</button></div>
 
 <script src="qr.js"></script>
