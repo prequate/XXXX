@@ -71,7 +71,7 @@
   }
 
   /* ---------- the form ---------- */
-  const form = h('form', { class: 'w-card pl-form', novalidate: true });
+  const form = h('form', { class: 'w-card pl-form', id: 'sign-the-compact', novalidate: true });
   const tiles = h('fieldset', { class: 'pl-tiles' }, [h('legend', { class: 'w-lab', text: '1. What will you do? Pick at least one.' })]);
   P.forEach(([id, t, d, who]) => {
     const cb = h('input', { type: 'checkbox', name: 'pledge', value: id });
@@ -173,4 +173,21 @@
 
   if (mine && mine.name && mine.pledges) showCert(mine);
   refresh();
+
+  /* every "Sign the Compact" link lands on the form itself, ready to tick */
+  function goSign(smooth) {
+    const t = form.hidden ? cert : form;
+    t.style.scrollMarginTop = '96px';
+    t.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    if (form.hidden) return;
+    setTimeout(() => { form.classList.remove('pl-flash'); void form.offsetWidth; form.classList.add('pl-flash'); const c = form.querySelector('input[name=pledge]'); if (c) c.focus({ preventScroll: true }); }, smooth ? 900 : 300);
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href="#sign-the-compact"],a[href="#pledge"]');
+    if (!a) return;
+    e.preventDefault();
+    if (location.hash !== '#sign-the-compact') history.pushState(null, '', '#sign-the-compact');
+    goSign(true);
+  });
+  if (location.hash === '#sign-the-compact' || location.hash === '#pledge') setTimeout(() => goSign(false), 400);
 })();

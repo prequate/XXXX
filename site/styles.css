@@ -526,3 +526,49 @@ footer p{max-width:110ch;margin-bottom:10px}
 html.fov-open{overflow:hidden}
 @media(max-width:700px){.marq{display:none}.hcta .hsign{font-size:15px;padding:10px 18px}}
 @media(max-width:700px){.hwrap .hsub{margin-top:14px}}
+
+/* 15 Dec 2026 (c): author trio links to LinkedIn; staggered scroll entrance; hover enlarges */
+.trio{position:relative}
+.trio .pf{display:block;width:30%;color:inherit;text-decoration:none;position:relative;z-index:1;--p:1;--lift:0px;
+  translate:0 calc((1 - var(--p)) * 90px + var(--lift));scale:calc(.84 + .16 * var(--p));opacity:calc(.1 + .9 * var(--p));
+  transform-origin:50% 100%;will-change:translate,scale,opacity}
+.trio .pf.t{width:36%;--lift:-18px}
+.trio .pf figure{margin:0;text-align:center;width:auto;transform:none;transform-origin:50% 70%;transition:scale .55s cubic-bezier(.2,.9,.25,1.2),filter .35s}
+.trio .pf.t figure{transform:none}
+.trio .pf img{transition:filter .35s}
+.trio .pf figcaption{transition:color .25s}
+.trio .lk{position:absolute;left:50%;top:calc(100% + 6px);translate:-50% -6px;opacity:0;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  background:var(--y);color:var(--ink);font-size:12.5px;font-weight:600;border-radius:999px;padding:5px 11px 5px 9px;transition:opacity .25s,translate .3s cubic-bezier(.2,.9,.25,1.2);pointer-events:none}
+.trio .lk svg{width:13px;height:13px}
+.trio .pf:hover,.trio .pf:focus-visible{z-index:3}
+.trio .pf:hover figure,.trio .pf:focus-visible figure{scale:1.14}
+.trio .pf:hover figcaption,.trio .pf:focus-visible figcaption{color:var(--y)}
+.trio .pf:hover .lk,.trio .pf:focus-visible .lk{opacity:1;translate:-50% 0}
+.trio:hover .pf:not(:hover) img{filter:brightness(.62) saturate(.7)}
+.trio .pf:focus-visible{outline:none}
+.trio .pf:focus-visible img{outline:3px solid var(--y);outline-offset:4px;border-radius:50%}
+.au2 .pph-a{display:block;border-radius:50%}
+.au2 .pph{transition:scale .5s cubic-bezier(.2,.9,.25,1.2)}
+.au2 .pph-a:hover .pph,.au2 .pph-a:focus-visible .pph{scale:1.08}
+@media(hover:none){.trio .lk{opacity:1;translate:-50% 0;position:static;margin-top:6px}}
+@media(prefers-reduced-motion:reduce){.trio .pf{translate:0 var(--lift);scale:1;opacity:1}.trio .pf figure,.au2 .pph{transition:none}}
+
+/* 15 Dec 2026 (d): organisations in the hero and on the author cards link out; the sign button works */
+#heroCap{pointer-events:none}
+.haff{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:14px}
+.haff .auth{margin-top:0}
+.horgs{display:flex;align-items:center;gap:16px;padding:6px 14px;border-radius:999px;background:rgba(10,10,4,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.horgs .hol{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#cfceb9}
+.horgs a{display:flex;align-items:center;gap:6px;opacity:.92;transition:opacity .2s,transform .25s}
+.horgs a:hover,.horgs a:focus-visible{opacity:1;transform:translateY(-2px)}
+.horgs img{filter:brightness(0) invert(1);display:block;width:auto}
+.horgs{gap:20px;padding:8px 18px}
+.horgs .ho-pq{height:19px}
+.horgs .ho-cs{height:32px}
+.horgs .ho-bc img{height:26px}.horgs .ho-bc img.bcw{height:12px}
+a.lgrow{text-decoration:none;transition:transform .25s,opacity .2s}
+a.lgrow:hover,a.lgrow:focus-visible{transform:scale(1.06)}
+#sign-the-compact{scroll-margin-top:96px}
+.pl-form.pl-flash{animation:plflash 1.4s ease-out}
+@keyframes plflash{0%{box-shadow:0 0 0 0 rgba(245,186,32,.9)}40%{box-shadow:0 0 0 10px rgba(245,186,32,.35)}100%{box-shadow:0 0 0 0 rgba(245,186,32,0)}}
+@media(max-width:700px){.horgs{gap:12px;padding:5px 12px}.horgs .hol{display:none}}

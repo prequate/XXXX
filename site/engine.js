@@ -33,6 +33,13 @@ function sfx(n){if(!sndOn)return;try{SFX[n]();}catch(e){}}
  addEventListener('keydown',function(e){if(!f.hidden&&e.key==='Escape')close();else if(f.hidden&&(e.key==='f'||e.key==='F')&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))open();});
  v.addEventListener('ended',close);})();
 
+/* ---------- author trio: Tanmay rises first, then Himani and Bhavika, scrubbed to the scroll ---------- */
+(function(){var t=$('.trio');if(!t)return;var ps=$$('.pf',t),lag=[.22,0,.36];if(reduce){ps.forEach(function(p){p.style.setProperty('--p',1);});return;}
+ var raf=0;function upd(){raf=0;var r=t.getBoundingClientRect(),vh=innerHeight,b=clamp((vh-r.top)/(vh*.6),0,2);
+  ps.forEach(function(p,i){p.style.setProperty('--p',ease(clamp((b-lag[i])/.7,0,1)).toFixed(3));});}
+ function req(){if(!raf)raf=requestAnimationFrame(upd);}
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();})();
+
 /* ---------- QR: always points at the page itself ---------- */
 var base=location.origin+location.pathname;
 function qrSvg(url,cell){try{var q=qrcode(0,'M');q.addData(url);q.make();return q.createSvgTag({cellSize:cell||8,margin:2,scalable:true});}catch(e){return '';}}
